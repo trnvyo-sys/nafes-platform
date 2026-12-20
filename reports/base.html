@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>{{ title }}</title>
+<style>
+:root{--pet:#0b4f6c;--tq:#14a3a1;--gold:#c9a24b;--ink:#17323d;--soft:#eef6f7}
+*{box-sizing:border-box}
+body{font-family:'Cairo','Tajawal','Noto Naskh Arabic','DejaVu Sans',sans-serif;color:var(--ink);margin:0;padding:22px 26px;font-size:13px;line-height:1.7}
+.head{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:14px}
+.ksa{font-weight:700;font-size:15px;color:var(--pet)}.plat{color:var(--tq);font-weight:700;font-size:14px}
+.school{font-size:12px;color:#456}.logo{height:62px}
+h1{font-size:19px;color:var(--pet);margin:6px 0 10px}h2{font-size:15px;color:var(--pet);border-right:5px solid var(--tq);padding-right:8px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px}th{background:var(--pet);color:#fff;padding:6px 8px;font-size:12px}
+td{border:1px solid #cfe0e3;padding:5px 8px}tr:nth-child(even) td{background:var(--soft)}
+.badge{display:inline-block;padding:1px 9px;border-radius:10px;font-size:11px;color:#fff}
+.ok{background:#1b8a5a}.mid{background:#c28a12}.low{background:#b8402f}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 10px}.meta div{background:var(--soft);border-radius:8px;padding:5px 12px}
+.bar{height:11px;border-radius:6px;background:#dfe9ea;position:relative}.bar i{display:block;height:100%;border-radius:6px}
+.foot{margin-top:22px;border-top:1px solid #cfe0e3;padding-top:6px;font-size:11px;color:#678;display:flex;justify-content:space-between}
+.sign{display:flex;gap:30px;margin-top:30px}.sign div{flex:1;border-top:1px solid #345;padding-top:4px;text-align:center}
+.note{background:#fff8e6;border:1px solid #e6cf8d;border-radius:8px;padding:6px 10px;margin:8px 0}
+@media print{body{padding:0}.noprint{display:none}}
+</style></head><body>
+<div class="head"><div><div class="ksa">المملكة العربية السعودية</div><div class="plat">منصة نافس الذكية المدرسية</div>
+{% if school.edu_admin %}<div class="school">{{ school.edu_admin }}</div>{% endif %}
+{% if school.name %}<div class="school"><b>{{ school.name }}</b></div>{% endif %}
+{% if school.contact %}<div class="school">{{ school.contact }}</div>{% endif %}</div>
+{% if logo %}<img class="logo" src="{{ logo }}" alt="">{% endif %}</div>
+{% block body %}{% endblock %}
+<div class="foot"><span>تاريخ الإصدار: {{ today }}</span><span>{{ footer_note }}</span></div>
+{% if officials %}<div class="sign">{% for o in officials %}<div>{{ o }}</div>{% endfor %}</div>{% endif %}
+</body></html>

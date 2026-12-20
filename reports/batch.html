@@ -1,0 +1,14 @@
+{% extends "reports/base.html" %}{% block body %}
+<h1>تقرير نتائج: {{ b.exam }} — {{ b.subject }}</h1>
+<div class="meta"><div>الصف: {{ b.grade }}</div><div>الفصل: {{ b.class }}</div><div>المعلم: {{ b.teacher or '—' }}</div>
+<div>حالة الاعتماد: <b>{{ b.status_label }}</b></div><div>المتوسط: <b>{{ s.average if s.average is not none else '—' }}{{ '٪' if s.average is not none }}</b></div>
+<div>المسلّمون: {{ s.submitted }} / {{ s.total_students }}</div></div>
+<h2>ترتيب الطلاب</h2>
+<table><tr><th>الترتيب</th><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>التقدير</th></tr>
+{% for r in s.students %}<tr><td>{{ r.rank if r.submitted else '—' }}</td><td>{{ r.name }}</td>
+<td>{% if r.submitted %}<bdi dir="ltr">{{ r.correct }} / {{ r.total }}</bdi>{% else %}لم يسلّم{% endif %}</td><td>{{ (r.pct ~ '٪') if r.submitted else '—' }}</td><td>{{ r.grade if r.submitted else '—' }}</td></tr>{% endfor %}</table>
+<h2>تحليل المهارات على مستوى الفصل</h2>
+<table><tr><th>المهارة</th><th>النسبة</th><th>المستوى</th><th style="width:35%"></th></tr>
+{% for k in s.skills %}<tr><td>{{ k.skill }}</td><td>{{ k.pct }}٪</td><td><span class="badge {{ 'ok' if k.level=='متقن' else ('mid' if k.level=='قريب من الإتقان' else 'low') }}">{{ k.level }}</span></td>
+<td><div class="bar"><i style="width:{{ k.pct }}%;background:{{ '#1b8a5a' if k.pct>=80 else ('#c28a12' if k.pct>=60 else '#b8402f') }}"></i></div></td></tr>{% endfor %}</table>
+{% endblock %}

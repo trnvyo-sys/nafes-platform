@@ -1,0 +1,15 @@
+{% extends "reports/base.html" %}{% block body %}
+<h1>الخطة العلاجية — {{ plan.skill }}</h1>
+<div class="meta"><div>الطالب: {{ student_name }}</div><div>الوحدة: {{ plan.unit }}</div><div>الدرس: {{ plan.lesson }}</div></div>
+{% if plan.shortage_note %}<div class="note">{{ plan.shortage_note }}</div>{% endif %}
+<h2>الشرح (مقتطفات من الكتاب المعتمد)</h2>
+{% for x in plan.explanation.passages %}<p>• {{ x.text }} <small>(صفحة {{ x.page_no }})</small></p>{% else %}<p>{{ plan.explanation.note }}</p>{% endfor %}
+<h2>أمثلة محلولة</h2>
+{% for q in plan.examples %}<p><b>{{ loop.index }}.</b> {{ q.stem }}<br>الحل: <b>{{ q.answer }}</b> <small>(صفحة {{ q.page_no }})</small></p>{% else %}<p>لا توجد أسئلة معتمدة كافية.</p>{% endfor %}
+<h2>التدريب وقياس التقدم</h2>
+<p>أسئلة التدريب: {{ plan.training|length }} — أسئلة قياس التقدم: {{ plan.check|length }}</p>
+<h2>قياس الأثر</h2>
+<table><tr><th>قبلي</th><th>بعدي</th><th>متابعة</th><th>التحسن (نقطة مئوية)</th></tr>
+<tr><td>{{ impact.pre_pct }}٪</td><td>{{ (impact.post_pct ~ '٪') if impact.post_pct is not none else '—' }}</td><td>{{ (impact.followup_pct ~ '٪') if impact.followup_pct is not none else '—' }}</td><td>{{ impact.improvement_points if impact.improvement_points is not none else '—' }}</td></tr></table>
+<p><b>التوصية:</b> {{ impact.recommendation or 'لم يكتمل القياس بعد' }}</p>
+{% endblock %}

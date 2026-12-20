@@ -1,0 +1,28 @@
+{% extends "reports/base.html" %}{% block body %}
+<h1>تقرير الطالب: {{ p.student.full_name }}</h1>
+{% if class_name %}<div class="meta"><div>الفصل: {{ class_name }}</div></div>{% endif %}
+{% if not p.timeline %}<div class="note">لا توجد نتائج معتمدة لعرضها حتى الآن.</div>{% endif %}
+{% for t in p.timeline %}
+<h2>{{ t.subject }} — {{ t.exam }}</h2>
+<div class="meta"><div>الدرجة: <b>{{ t.pct }}٪</b></div><div>التقدير: <b>{{ t.grade }}</b></div><div>الاعتماد: {{ status_labels[t.approval] }}</div></div>
+{% endfor %}
+{% for sub, d in p.subjects.items() %}
+<h2>إتقان المهارات — {{ sub }}</h2>
+<table><tr><th>المهارة</th><th>النسبة</th><th>المستوى</th><th style="width:30%"></th></tr>
+{% for s in d.skills %}<tr><td>{{ s.skill }}</td><td>{{ s.pct }}٪ (<bdi dir="ltr">{{ s.correct }}/{{ s.total }}</bdi>)</td>
+<td><span class="badge {{ 'ok' if s.level=='متقن' else ('mid' if s.level=='قريب من الإتقان' else 'low') }}">{{ s.level }}</span></td>
+<td><div class="bar"><i style="width:{{ s.pct }}%;background:{{ '#1b8a5a' if s.pct>=80 else ('#c28a12' if s.pct>=60 else '#b8402f') }}"></i></div></td></tr>{% endfor %}</table>
+<p><b>المهارات المتقنة:</b> {{ d.mastered|join('، ') or '—' }}<br><b>تحتاج إلى دعم:</b> {{ d.needs_support|join('، ') or '—' }}</p>
+{% endfor %}
+{% if not simple and p.wrong_questions %}
+<h2>الأسئلة الخاطئة وأنماط الأخطاء</h2>
+<table><tr><th>المادة</th><th>المهارة</th><th>السؤال</th><th>إجابة الطالب</th><th>الصحيحة</th><th>صفحة الكتاب</th><th>النمط</th></tr>
+{% for w in p.wrong_questions %}<tr><td>{{ w.subject }}</td><td>{{ w.skill }}</td><td>{{ w.question }}</td><td>{{ w.given or '—' }}</td><td>{{ w.correct }}</td><td>{{ w.page_no }}</td><td>{{ w.pattern_label }}</td></tr>{% endfor %}</table>
+{% endif %}
+{% if p.plans %}
+<h2>{{ 'الأنشطة المنزلية والخطط العلاجية' if simple else 'الخطط العلاجية وقياس الأثر' }}</h2>
+<table><tr><th>المهارة</th><th>قبلي</th><th>بعدي</th><th>متابعة</th><th>التحسن (نقطة مئوية)</th><th>التوصية</th></tr>
+{% for pl in p.plans %}<tr><td>{{ pl.skill }}</td><td>{{ pl.pre_pct }}٪</td><td>{{ (pl.post_pct ~ '٪') if pl.post_pct is not none else 'لم يُجرَ' }}</td>
+<td>{{ (pl.followup_pct ~ '٪') if pl.followup_pct is not none else 'لم يُجرَ' }}</td><td>{{ pl.improvement_points if pl.improvement_points is not none else '—' }}</td><td>{{ pl.recommendation or 'قيد التنفيذ' }}</td></tr>{% endfor %}</table>
+{% endif %}
+{% endblock %}

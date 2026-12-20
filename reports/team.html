@@ -1,0 +1,7 @@
+{% extends "reports/base.html" %}{% block body %}
+<h1>كشف فريق نافس المدرسي</h1>
+<table><tr><th>م</th><th>المسمى</th><th>الاسم</th><th>المرحلة</th><th>الصفوف/المواد</th><th>المهام</th><th>تاريخ التكليف</th><th>الحالة</th></tr>
+{% for m in members %}<tr><td>{{ loop.index }}</td><td>{{ m.title }}</td><td>{{ m.member_name or '' }}</td><td>{{ m.stage or '' }}</td><td>{{ [m.grades, m.subjects]|select|join(' / ') }}</td>
+<td>{% for t in m.tasks %}{{ t.title }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td><td>{% for t in m.tasks %}{{ t.assigned_on }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+<td>{% for t in m.tasks %}{{ {'open':'مفتوحة','in_progress':'جارية','done':'منجزة'}[t.status] }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}</table>
+{% endblock %}

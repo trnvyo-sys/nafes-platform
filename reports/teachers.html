@@ -1,0 +1,6 @@
+{% extends "reports/base.html" %}{% block body %}
+<h1>تقرير أداء المعلمين والفصول (النتائج مكتملة الاعتماد فقط)</h1>
+{% if not rows %}<div class="note">لا توجد نتائج مكتملة الاعتماد بعد.</div>{% endif %}
+<table><tr><th>المعلم</th><th>الصف</th><th>الفصل</th><th>المادة</th><th>الاختبار</th><th>المسلّمون</th><th>المتوسط</th><th>التقدير</th></tr>
+{% for r in rows %}<tr><td>{{ r.teacher or '—' }}</td><td>{{ r.grade }}</td><td>{{ r.class }}</td><td>{{ r.subject }}</td><td>{{ r.exam }}</td><td>{{ r.submitted }}</td><td>{{ r.average }}٪</td><td>{{ r.grade_label }}</td></tr>{% endfor %}</table>
+{% endblock %}
